@@ -1,13 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import solutionImage from "@/assets/home/dummy_img.webp";
-
-export default function SolutionCard({ title, description }) {
+export default function SolutionCard({ img, title, description }) {
   return (
     <article className="m-[10px] overflow-hidden rounded-[20px] border border-[#0A0B0D3D] bg-white transition-colors duration-300 hover:border-[#FF8C00]">
       <Image
-        src={solutionImage}
+        src={img}
         alt=""
         width={1080}
         height={1080}

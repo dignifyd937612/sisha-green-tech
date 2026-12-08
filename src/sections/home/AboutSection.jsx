@@ -106,7 +106,7 @@ export default function AboutSection() {
 
               <div className="w-full">
                 <Link
-                  href="#"
+                  href="/contact-us"
                   className="inline-flex items-center justify-center rounded-full border border-[#FF8C00] bg-[#FF8C00] py-[14px] pr-[45px] pl-[40px] font-[family-name:var(--font-inter)] text-[16px] leading-normal font-normal text-white capitalize transition-colors duration-300 hover:border-[#0A0B0D] hover:bg-[#0A0B0D]"
                 >
                   Discover Our Story →

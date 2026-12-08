@@ -50,7 +50,7 @@ export default function ContactCTASection() {
         <div className="mt-[20px] grid grid-cols-1 min-[768px]:max-[1024px]:grid-cols-[27%_50%] min-[1025px]:grid-cols-[15%_85%]">
           <div className="w-full">
             <Link
-              href="/contact-us/"
+              href="/contact-us"
               className="inline-flex items-center justify-center rounded-full border border-[#FF8C00] bg-[#FF8C00] py-[14px] pr-[45px] pl-[40px] font-[family-name:var(--font-inter)] text-[16px] leading-normal font-normal text-white capitalize transition-colors duration-300 hover:border-[#0A0B0D] hover:bg-[#0A0B0D]"
             >
               Let's Talk →
@@ -59,7 +59,7 @@ export default function ContactCTASection() {
 
           <div className="w-full">
             <Link
-              href="#"
+              href="https://web.whatsapp.com/login/?next=%2Fsend&phone=--sanitized--&text"
               className="inline-flex items-center justify-center gap-[8px] rounded-full border border-white bg-transparent py-[14px] pr-[45px] pl-[40px] font-[family-name:var(--font-inter)] text-[16px] leading-normal font-normal text-white capitalize transition-colors duration-300 hover:border-[#FF8C00] hover:text-[#FF8C00]"
             >
               <MessagesCircle size={17} strokeWidth={1.8} />

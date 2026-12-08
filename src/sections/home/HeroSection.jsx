@@ -23,7 +23,7 @@ export default function HeroSection() {
       <div className="absolute inset-0 -z-20">
         <Image
           src={heroBackground}
-          alt=""
+          alt="bg"
           fill
           priority
           sizes="100vw"
@@ -72,7 +72,7 @@ export default function HeroSection() {
               <div className="grid grid-cols-[22%_78%] max-[767px]:grid-cols-1 max-[767px]:gap-y-[10px] min-[768px]:max-[1024px]:grid-cols-[27%_37%]">
                 <div>
                   <Link
-                    href="#"
+                    href="/contact-us"
                     className="inline-flex items-center justify-center rounded-full border border-[#FF8C00] bg-[#FF8C00] py-[14px] pr-[45px] pl-[40px] font-[family-name:var(--font-inter)] text-[16px] leading-normal font-normal tracking-normal text-white capitalize transition-colors duration-300 hover:border-[#0A0B0D] hover:bg-[#0A0B0D]"
                   >
                     Click here →
@@ -81,7 +81,7 @@ export default function HeroSection() {
 
                 <div>
                   <Link
-                    href="#"
+                    href="/contact-us"
                     className="inline-flex items-center justify-center rounded-full border border-white bg-transparent py-[14px] pr-[45px] pl-[40px] font-[family-name:var(--font-inter)] text-[16px] leading-normal font-normal tracking-normal text-white capitalize transition-colors duration-300 hover:bg-[#0A0B0D]"
                   >
                     Let's Build Together →

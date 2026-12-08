@@ -4,19 +4,24 @@ import { motion } from "framer-motion";
 
 import SolutionCard from "@/components/home/SolutionCard";
 import SolutionFeatureCard from "@/components/home/SolutionFeatureCard";
-
+import ev_charging from "@/assets/home/smarter_solution/technology-platform.png";
+import intellingent from "@/assets/home/smarter_solution/manufacturing.png";
+import sensors from "@/assets/home/smarter_solution/research-development.png";
 const solutions = [
   {
+    img: ev_charging,
     title: "Advanced EV Charging",
     description:
       "Reliable charging solutions for two-wheelers, three-wheelers, cars and commercial fleets.",
   },
   {
+    img: intellingent,
     title: "Intelligent Energy Storage",
     description:
       "Battery energy storage and smart controls that help make the most of clean power.",
   },
   {
+    img: sensors,
     title: "Smart Lighting & Sensors",
     description:
       "Efficient LED lighting and connected sensors designed around your environment.",
