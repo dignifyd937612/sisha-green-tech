@@ -12,15 +12,168 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+body {
+  background: #ffffff;
+  color: var(--foreground);
+  font-family: var(--font-bricolage), sans-serif;
+}
+
+/* Certifications marquee - Original website animation */
+
+@keyframes cert-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.cert-marquee-track {
+  animation: cert-marquee-scroll 25s linear infinite;
+}
+
+.cert-marquee-wrapper:hover .cert-marquee-track {
+  animation-play-state: paused;
+}
+
+.cert-marquee-item::after {
+  content: "•";
+  color: #ff8c00;
+  margin: 0 32px;
+  font-size: 20px;
+}
+
+/* =========================================
+   THREE PILLARS - ORIGINAL TAG COLUMN WIDTHS
+========================================= */
+
+.pillar-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.pillar-tag-column {
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+/* OEM & ODM */
+
+.pillar-tags--oem .pillar-tag-column:nth-child(1) {
+  flex-basis: 19%;
+}
+
+.pillar-tags--oem .pillar-tag-column:nth-child(2) {
+  flex-basis: 20%;
+}
+
+.pillar-tags--oem .pillar-tag-column:nth-child(3) {
+  flex-basis: 14%;
+}
+
+.pillar-tags--oem .pillar-tag-column:nth-child(4) {
+  flex-basis: 47%;
+}
+
+/* Research & Development */
+
+.pillar-tags--research .pillar-tag-column:nth-child(1) {
+  flex-basis: 29%;
+}
+
+.pillar-tags--research .pillar-tag-column:nth-child(2) {
+  flex-basis: 25%;
+}
+
+.pillar-tags--research .pillar-tag-column:nth-child(3) {
+  flex-basis: 45.662%;
+}
+
+/* Technology Platform */
+
+.pillar-tags--technology .pillar-tag-column:nth-child(1) {
+  flex-basis: 54%;
+}
+
+.pillar-tags--technology .pillar-tag-column:nth-child(2) {
+  flex-basis: 25%;
+}
+
+.pillar-tags--technology .pillar-tag-column:nth-child(3) {
+  flex-basis: 20.331%;
+}
+
+/* Tablet: 768px - 1024px */
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .pillar-tags--oem .pillar-tag-column:nth-child(1) {
+    flex-basis: 18%;
+  }
+
+  .pillar-tags--oem .pillar-tag-column:nth-child(2) {
+    flex-basis: 18%;
+  }
+
+  .pillar-tags--oem .pillar-tag-column:nth-child(3) {
+    flex-basis: 12%;
+  }
+
+  .pillar-tags--research .pillar-tag-column:nth-child(1) {
+    flex-basis: 22%;
+  }
+
+  .pillar-tags--research .pillar-tag-column:nth-child(2) {
+    flex-basis: 19%;
+  }
+
+  .pillar-tags--technology .pillar-tag-column:nth-child(1) {
+    flex-basis: 25%;
+  }
+
+  .pillar-tags--technology .pillar-tag-column:nth-child(2) {
+    flex-basis: 16%;
+  }
+}
+
+@media (max-width: 767px) {
+  .pillar-tags--oem .pillar-tag-column:nth-child(1) {
+    flex-basis: 48%;
+  }
+
+  .pillar-tags--oem .pillar-tag-column:nth-child(2) {
+    flex-basis: 50%;
+  }
+
+  .pillar-tags--oem .pillar-tag-column:nth-child(3) {
+    flex-basis: 31%;
+  }
+
+  .pillar-tags--oem .pillar-tag-column:nth-child(4) {
+    flex-basis: 55%;
+  }
+
+  .pillar-tags--research .pillar-tag-column:nth-child(1) {
+    flex-basis: 100%;
+  }
+
+  .pillar-tags--research .pillar-tag-column:nth-child(2),
+  .pillar-tags--research .pillar-tag-column:nth-child(3) {
+    flex-basis: 50%;
+  }
+
+  .pillar-tags--technology .pillar-tag-column:nth-child(1) {
+    flex-basis: 100%;
+  }
+
+  .pillar-tags--technology .pillar-tag-column:nth-child(2) {
+    flex-basis: 45%;
+  }
+
+  .pillar-tags--technology .pillar-tag-column:nth-child(3) {
+    flex-basis: 50%;
+  }
 }
