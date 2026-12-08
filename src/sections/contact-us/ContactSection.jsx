@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 
 import ContactInfoItem from "@/components/contact-us/ContactInfoItem";
 import ContactForm from "@/components/contact-us/ContactForm";
+import { useForm } from "react-hook-form";
 
 const fadeUp = {
   hidden: {

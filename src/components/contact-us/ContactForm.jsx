@@ -1,5 +1,9 @@
 "use client";
 
+import { sendApiRequest } from "@/helpers/sendApiRequest";
+import { useForm } from "react-hook-form";
+import { Toaster, toast } from "sonner";
+
 const inputClass = `
   block w-full
   rounded-[2px]
@@ -34,24 +38,50 @@ const options = [
 ];
 
 export default function ContactForm() {
-  const handleSubmit = (event) => {
-    event.preventDefault();
-  };
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm();
+  const BASE_URL = process.env.NEXT_PUBLIC_URL;
+  const submitEnquiry = async (data) => {
+    console.log("Form Data:", data);
 
+    const response = await sendApiRequest({
+      api_url: `${BASE_URL}/contact`,
+      method: "POST",
+      data,
+    });
+
+    console.log("API Response:", response);
+
+    if (response.success) {
+      toast.success("Enquiry submitted successfully!");
+      reset();
+    } else {
+      toast.error(response.message);
+      reset();
+    }
+  };
   return (
     <div className="w-full rounded-[20px] border border-[#0A0B0D3D] bg-white p-[20px]">
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit(submitEnquiry)}>
         <label className={labelClass}>
           <span className="block">Your Name*</span>
 
           <input
             type="text"
-            name="text-908"
             placeholder="Full Name"
             maxLength={400}
-            required
             className={inputClass}
+            {...register("name", {
+              required: "Name is required",
+            })}
           />
+          {errors.name && (
+            <p className="text-red-500 text-sm mt-1">{errors.name.message}</p>
+          )}
         </label>
 
         <label className={labelClass}>
@@ -59,36 +89,49 @@ export default function ContactForm() {
 
           <input
             type="email"
-            name="email-999"
             placeholder="test@gmail.com"
-            maxLength={400}
             className={inputClass}
+            {...register("email", {
+              required: "Email is required",
+              pattern: { value: /^\S+@\S+\.\S+$/, message: "Invalid email" },
+            })}
           />
+          {errors.email && (
+            <p className="text-red-500 text-sm mt-1">{errors.email.message}</p>
+          )}
         </label>
 
         <label className={labelClass}>
-          <span className="block">Company*</span>
+          <span className="block">Phone*</span>
 
           <input
-            type="text"
-            name="company"
-            placeholder="Company Name"
-            maxLength={400}
-            required
+            type="number"
+            inputMode="numeric"
+            placeholder="Phone number"
             className={inputClass}
+            {...register("phone", {
+              required: "Phone number is required",
+            })}
           />
+
+          {errors.phone && (
+            <p className="text-red-500 text-sm mt-1">{errors.phone.message}</p>
+          )}
         </label>
 
         <label className={labelClass}>
           <span className="block">I'm interested in*</span>
 
           <select
-            name="select-552"
-            defaultValue="Select"
-            required
+            defaultValue=""
             className={inputClass}
+            {...register("enquiryType", {
+              required: "Enquiry type is required",
+            })}
           >
-            <option value="Select">Select</option>
+            <option value="" disabled>
+              Select
+            </option>
 
             {options.map((option) => (
               <option key={option} value={option}>
@@ -96,6 +139,11 @@ export default function ContactForm() {
               </option>
             ))}
           </select>
+          {errors.enquiryType && (
+            <p className="text-red-500 text-sm mt-1">
+              {errors.enquiryType.message}
+            </p>
+          )}
         </label>
 
         <label className={labelClass}>
@@ -105,7 +153,8 @@ export default function ContactForm() {
             name="textarea-418"
             placeholder="Tell us about your project"
             maxLength={2000}
-            className={` ${inputClass} h-[124px]`}
+            className={`${inputClass} h-[124px]`}
+            {...register("message", {})}
           />
         </label>
 
@@ -116,6 +165,7 @@ export default function ContactForm() {
           Submit Enquiry
         </button>
       </form>
+      <Toaster />
     </div>
   );
 }
